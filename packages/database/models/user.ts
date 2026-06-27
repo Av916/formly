@@ -1,12 +1,25 @@
-import { pgTable, timestamp, uuid, varchar, text } from "drizzle-orm/pg-core";
+import { pgTable, uuid, varchar, timestamp } from "drizzle-orm/pg-core";
 
-export const usersTable = pgTable("users", {
-    id: uuid("id").primaryKey().defaultRandom(),
+export const userTable = pgTable("users", {
+    id: uuid("id").defaultRandom().primaryKey(),
 
-    fullName: varchar("full_name", { length: 100 }).notNull(),
-    email: varchar("email", { length: 255 }).notNull().unique(),
-    passwordHash: text("password_hash"),
+    fullName: varchar("full_name", {
+        length: 255,
+    }).notNull(),
 
-    createdAt: timestamp("created_at").defaultNow(),
-    updatedAt: timestamp("updated_at").$onUpdate(() => new Date()),
+    email: varchar("email", {
+        length: 255,
+    })
+        .notNull()
+        .unique(),
+
+    hashedPassword: varchar("hashed_password", {
+        length: 255,
+    }).notNull(),
+
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at")
+        .$onUpdateFn(() => new Date())
+        .notNull(),
 });

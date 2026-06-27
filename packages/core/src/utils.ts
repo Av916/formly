@@ -11,3 +11,11 @@ export function getCookie(req: Request, name: string): string | undefined {
 export function clearCookie(res: Response, name: string) {
     res.clearCookie(name);
 }
+
+export function generatePath(base: string) {
+    return function (path: string): `/${string}` {
+        const cleanBase = base.replace(/^\/+|\/+$/g, "");
+        const cleanPath = path.replace(/^\/+|\/+$/g, "");
+        return `/${[cleanBase, cleanPath].filter(Boolean).join("/")}`;
+    };
+}
